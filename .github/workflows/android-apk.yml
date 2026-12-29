@@ -16,7 +16,7 @@ jobs:
         uses: actions/checkout@v4
       - name: Restore Android project sources
         run: |
-          base64 --decode LloydUniverse-source.b64 > LloydUniverse-source.zip
+          tr -d ' \t\r\n' < LloydUniverse-source.b64 | base64 --decode > LloydUniverse-source.zip
           unzip -o LloydUniverse-source.zip -d .
       - name: Apply shared-universe catalog update
         run: python3 apply-universe-update.py
