@@ -18,6 +18,8 @@ jobs:
         run: |
           base64 --decode LloydUniverse-source.b64 > LloydUniverse-source.zip
           unzip -o LloydUniverse-source.zip -d .
+      - name: Apply shared-universe catalog update
+        run: python3 apply-universe-update.py
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
