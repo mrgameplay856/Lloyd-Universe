@@ -58,6 +58,18 @@ p.write_text(s, encoding="utf-8")
 
 g = Path("app/build.gradle.kts")
 gs = g.read_text(encoding="utf-8").replace("versionCode = 3", "versionCode = 4").replace('versionName = "0.3.0"', 'versionName = "0.4.0"')
+gs = gs.replace(
+'''    buildFeatures { compose = true }
+}''',
+'''    buildFeatures { compose = true }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+kotlin {
+    jvmToolchain(17)
+}''')
 g.write_text(gs, encoding="utf-8")
 
 readme = Path("README_AR.md")
